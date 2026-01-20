@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 )
@@ -147,10 +148,15 @@ func main() {
 		})
 		w.Write([]byte("OK"))
 	})
-	fmt.Println("Server running di localhost:8090")
-
-	err := http.ListenAndServe(":8090", nil)
-	if err != nil {
-		fmt.Println("gagal running server", err)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8090" // khusus LOCAL
 	}
+
+	fmt.Println("Server running on port", port)
+
+	if err := http.ListenAndServe(":"+port, nil); err != nil {
+		fmt.Println("gagal running server:", err)
+	}
+
 }
